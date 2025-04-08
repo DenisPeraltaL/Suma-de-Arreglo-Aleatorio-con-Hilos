@@ -15,7 +15,7 @@ El programa SumaConHilos es una aplicación en Java con interfaz gráfica (usand
 - Se elige aleatoriamente un tamaño entre los tres.
 - Se llena el arreglo con valores aleatorios del 0 al 99.
 
-#### Java　
+Java　
 ```java
 int[] tamaños = {100_000, 1_000_000, 10_000_000};
 int tamaño = tamaños[random.nextInt(tamaños.length)];
@@ -28,7 +28,7 @@ arreglo = new int[tamaño];
 - Se crea un arreglo sumaParcial para almacenar los resultados de cada hilo.
 - Se inicializa un arreglo de hilos.
 
-#### Java　
+Java　
 ```java
 int numHilos = Integer.parseInt((String) cantidadHilosCombo.getSelectedItem());
 int tamanoArreglo = arreglo.length;
@@ -41,7 +41,7 @@ Thread[] hilos = new Thread[numHilos];
 ### 3. Cálculo con hilos
 Cada hilo calcula la suma de una parte del arreglo:
 
-#### Java　
+Java　
 ```java
 int inicio = indice * (tamanoArreglo / numHilos);
 int fin = (indice == numHilos - 1) ? tamanoArreglo : (indice + 1) * (tamanoArreglo / numHilos);
@@ -55,7 +55,7 @@ int fin = (indice == numHilos - 1) ? tamanoArreglo : (indice + 1) * (tamanoArreg
 ### 4. Sincronización
 Después de iniciar los hilos:
 
-#### Java　
+Java　
 ```java
 for (Thread hilo : hilos) {
     hilo.join();
@@ -70,7 +70,7 @@ for (Thread hilo : hilos) {
 ### 5. Resultado final
 Después de recolectar las sumas parciales:
 
-#### Java　
+Java　
 ```java
 for (long s : sumaParcial) {
     sumaFinal += s;
@@ -87,9 +87,9 @@ Los resultados aparecen en el JTextArea:
 - Luego, para cada hilo, se muestra su suma parcial.
 - Finalmente, aparece la suma total del arreglo.
 
+![image](https://github.com/user-attachments/assets/c41d26f3-e166-4db5-b641-f6fda5cf5ac6)
 
-
-
+![image](https://github.com/user-attachments/assets/9aca03f4-2a34-45bb-b268-cdeddfd3f206)
 
 
 - Cada hilo trabaja con una porción diferente del arreglo.
